@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>더클 카드 만들기</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&family=Song+Myung&display=swap">
+<style>
+:root{color-scheme:light;--k:#a81f2d}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#eef1f6;color:#1c2536;font:17px/1.6 "Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;border-radius:10px;background:#fff;padding:0 12px}
+:focus-visible{outline:3px solid #2f6fdb;outline-offset:2px}
+#app{max-width:1080px;margin:0 auto;padding:18px 16px 110px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start}
+h1{font:400 32px/1.25 "Song Myung","Nanum Myeongjo",serif;margin:0 0 14px;grid-column:1/-1}
+fieldset{border:0;padding:0;margin:0 0 18px}legend,label{font-weight:800;padding:0;margin-bottom:6px;display:block}
+.g{display:flex;flex-wrap:wrap;gap:6px}#mon{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}#mon button{padding:0}
+[aria-pressed=true]{background:#1c2536;color:#fff;font-weight:800}
+.fd{margin-bottom:16px}input,textarea{width:100%;border:1px solid #aeb8c9;border-radius:10px;background:#fff;padding:10px 12px}textarea{min-height:240px;resize:vertical;display:block}
+#side{position:sticky;top:14px}#fr{width:100%;height:min(640px,calc(100vh - 190px));border:0;border-radius:16px;display:block;background:#101626}#tabs{margin-bottom:8px}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #cfd6e2;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+#bar button{background:#e6eaf2;font-weight:600}#bar #send{background:var(--k);color:#fff;font-weight:800;padding:0 22px}#msg{flex-basis:100%;text-align:center;font-size:15px}
+#reset{background:none;text-decoration:underline;padding:0}#made{max-width:100%;border-radius:12px;display:block}#dlg{border:0;border-radius:16px;padding:16px;max-width:min(420px,92vw)}#dlg p{margin:10px 0}
+@media(max-width:820px){#app{grid-template-columns:minmax(0,1fr);gap:18px;padding-bottom:150px}#side{position:static;order:1}#form{order:2}#fr{height:520px;max-width:340px;margin:0 auto}#tabs{justify-content:center}}
+</style></head><body>
+<div id="app"><h1>더클 카드 만들기</h1>
+<div id="form">
+<fieldset><legend>몇 월 카드인가요?</legend><div id="mon"></div></fieldset>
+<fieldset><legend>캐릭터</legend><div class="g" id="kk"><button data-v="sheep">아기 양</button><button data-v="owl">아기 부엉이</button></div></fieldset>
+<fieldset><legend>누구에게 보내나요?</legend><div class="g" id="ww"><button data-v="f">친구·지인</button><button data-v="p">학부모님</button><button data-v="s">학생</button></div></fieldset>
+<div class="fd"><label for="by">보내는 사람</label><input id="by" maxlength="30"></div>
+<div class="fd"><label for="hi">겉면 제목</label><input id="hi" maxlength="40"></div>
+<div class="fd"><label for="lt">편지 제목</label><input id="lt" maxlength="40"></div>
+<div class="fd"><label for="tx">편지 내용</label><textarea id="tx" maxlength="900"></textarea></div>
+<button id="reset">처음 글로 되돌리기</button>
+</div>
+<div id="side"><div class="g" id="tabs"><button data-v="0">겉면 보기</button><button data-v="1">편지 보기</button></div><iframe id="fr" title="카드 미리보기" allow="autoplay"></iframe></div>
+</div>
+<div id="bar"><div id="msg" role="status" hidden></div><button id="send">카드 보내기</button><button id="pic">그림으로 보내기</button><button id="copy">주소 복사</button></div>
+<dialog id="dlg"><img id="made" alt="완성된 카드 그림"><p>그림을 길게 눌러 저장하거나 아래 버튼을 누르세요.</p><div class="g"><button id="ps" aria-pressed="true">그림 보내기</button><a id="dl" style="align-self:center;padding:8px" download="card.jpg">저장</a><button id="x">닫기</button></div></dialog>
+<script src="data.js"></script><script>{
+const $=i=>document.getElementById(i),FD=['by','hi','lt','tx'];
+let mem={};try{mem=JSON.parse(localStorage.getItem('card-edits'))||{}}catch{}
+let m=new Date().getMonth(),k='sheep',w='f',o=false,cur='';
+const id=()=>`${m+1}-${k}-${w}`,ed=()=>mem[id()]||{},path=()=>`${m+1}-${k}/`,url=()=>new URL(path()+'#'+pack(w,ed()),location.href).href;
+const say=t=>{$('msg').hidden=!t;$('msg').textContent=t};
+function frame(){const h='#'+pack(w,ed()),f=$('fr');if(cur!==path()){cur=path();f.onload=()=>f.contentWindow.show?.(o);f.src=cur+h}else{f.contentWindow.location.replace(new URL(cur+h,location.href).href);f.contentWindow.show?.(o)}
+ for(const b of $('tabs').children)b.setAttribute('aria-pressed',+b.dataset.v===+o)}
+function draw(){const d={...base(m,k,w),...ed()};for(const f of FD)$(f).value=d[f];
+ $('mon').innerHTML=CARDS.map((_,i)=>`<button data-v="${i}" aria-pressed="${i===m}">${i+1}월</button>`).join('');
+ for(const [g,v] of [['kk',k],['ww',w]])for(const b of $(g).children)b.setAttribute('aria-pressed',b.dataset.v===v);say('');frame()}
+const pick=(g,f)=>$(g).onclick=e=>{const b=e.target.closest('button');if(b)f(b.dataset.v)};
+pick('mon',v=>{m=+v;draw()});pick('kk',v=>{k=v;draw()});pick('ww',v=>{w=v;draw()});pick('tabs',v=>{o=v==='1';frame()});
+const save=()=>{try{localStorage.setItem('card-edits',JSON.stringify(mem))}catch{}};
+for(const f of FD){$(f).oninput=()=>{const b=base(m,k,w),e={};for(const g of FD)if($(g).value!==b[g])e[g]=$(g).value;Object.keys(e).length?mem[id()]=e:delete mem[id()];save();o=f==='lt'||f==='tx'||(f==='by'&&o);say('');frame()}}
+$('reset').onclick=()=>{delete mem[id()];save();draw()};
+const copy=async()=>{try{await navigator.clipboard.writeText(url());say('주소를 복사했어요. 카톡 대화창에 붙여 넣으세요.')}catch{say(url())}};
+$('copy').onclick=copy;
+$('send').onclick=async()=>{if(!navigator.share)return copy();try{await navigator.share({url:url()})}catch(e){if(e.name!=='AbortError')copy()}};
+let file;const load=s=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=s});
+$('pic').onclick=async()=>{say('그림을 만들고 있어요.');const d={...base(m,k,w),...ed()},c=CARDS[m],W=1080,all=d.lt+d.tx+d.by+'드림';
+ const L='72px "Song Myung","Nanum Myeongjo",serif',B='42px "Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+ try{await Promise.all([document.fonts.load(L,all),document.fonts.load(B,all)])}catch{}
+ const im=await load(`img/${k==='owl'?'m':'sheep'}${m+1}.webp`),cv=document.createElement('canvas'),g=cv.getContext('2d');
+ const wrap=(t,font)=>{g.font=font;const out=[];for(const p of t.split('\n')){let l='';for(const q of p.split(/(?<= )/)){if(g.measureText(l+q).width<=W-150){l+=q;continue}if(l)out.push(l);l='';for(const ch of q){if(g.measureText(l+ch).width>W-150){out.push(l);l=''}l+=ch}}out.push(l)}return out};
+ const h=wrap(d.lt,L),t=wrap(d.tx+(d.by?'\n\n'+d.by+' 드림':''),B),ph=90+h.length*88+30+t.length*70+70,top=Math.max(760,1920-ph);cv.width=W;cv.height=top+ph;
+ const s=1.12,y=(960-960*s)-CARDS[m][k].y/100*1920;g.fillStyle='#101626';g.fillRect(0,0,W,cv.height);g.drawImage(im,(W-W*s)/2,y,W*s,1920*s);
+ g.fillStyle='#fff';g.beginPath();g.moveTo(0,cv.height);g.lineTo(0,top+64);g.arcTo(0,top,64,top,64);g.lineTo(W-64,top);g.arcTo(W,top,W,top+64,64);g.lineTo(W,cv.height);g.fill();
+ g.textAlign='center';g.textBaseline='middle';let yy=top+90;g.font=L;g.fillStyle=c.c;for(const l of h){g.fillText(l.trim(),W/2,yy+20);yy+=88}yy+=30;g.font=B;g.fillStyle='#26303f';for(const l of t){g.fillText(l.trim(),W/2,yy+20);yy+=70}
+ const bl=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));file=new File([bl],'card.jpg',{type:'image/jpeg'});const u=URL.createObjectURL(bl);$('made').src=u;$('dl').href=u;$('ps').hidden=!navigator.canShare?.({files:[file]});say('');$('dlg').showModal()};
+$('ps').onclick=()=>navigator.share({files:[file]}).catch(()=>{});$('x').onclick=()=>$('dlg').close();
+draw()}</script></body></html>
