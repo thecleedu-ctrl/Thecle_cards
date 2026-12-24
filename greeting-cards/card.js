@@ -5,7 +5,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 b.style.setProperty('--c',c.c);b.style.setProperty('--y',x.y);
 Object.assign($('hot').style,{left:x.h[0]+'%',top:x.h[1]+'%',width:x.h[2]+'%',height:x.h[2]*.5625+'%'});$('flash').style.top=x.h[1]+'%';
 $('im').alt=U.alt;$('tip').textContent=U.tip;$('hot').setAttribute('aria-label',U.open);
-const text=()=>{const r=unpack(location.hash.slice(1)),d=U.card||{...base(m,k,r.w),...r};$('hi').textContent=d.hi;$('by').textContent=d.by&&U.from(d.by);$('lt').textContent=d.lt;$('tx').textContent=d.tx;$('sg').textContent=d.by&&U.sign(d.by)};
+const text=()=>{const r=unpack(location.hash.slice(1)),d={...(U.card||base(m,k,r.w)),...r};$('hi').textContent=d.hi;$('by').textContent=d.by&&U.from(d.by);$('lt').textContent=d.lt;$('tx').textContent=d.tx;$('sg').textContent=d.by&&U.sign(d.by)};
 text();addEventListener('hashchange',text);
 const au=m===11?new Audio('../carol.mp3'):null;let on=true;if(au){au.loop=true;au.volume=.6}
 const snd=()=>$('snd').textContent=au&&!au.paused?U.off:U.on,play=()=>au.play().catch(()=>{}).then(snd);
