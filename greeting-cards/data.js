@@ -371,6 +371,12 @@ window.CARDS=[
 window.NAMES={p:'더클영어학원',s:'더클영어 원장쌤',f:'이제영'};
 // 카드 기본 내용: m 달(0~11), k 캐릭터, w 받는 분
 window.base=(m,k,w)=>{const c=CARDS[m],x=c[k];return w==='f'?{hi:c.tf,by:NAMES.f,lt:c.lf,tx:c.f1}:{hi:x.t||c.t,by:NAMES[w],lt:c.l,tx:x[w]||c.owl[w]}};
-// 고친 글만 주소 뒤에 담는다. 고치지 않았으면 #p, #s, #f 한 글자
-window.pack=(w,e)=>{if(!Object.keys(e).length)return w;let b='';for(const ch of JSON.stringify({w,...e})){for(let i=0;i<ch.length;i++){const n=ch.charCodeAt(i);b+=String.fromCharCode(n>>8,n&255)}}return 'e'+btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
-window.unpack=h=>{if(/^[psf]$/.test(h))return {w:h};try{if(h[0]!=='e')throw 0;const b=atob(h.slice(1).replace(/-/g,'+').replace(/_/g,'/'));let s='';for(let i=0;i<b.length;i+=2)s+=String.fromCharCode(b.charCodeAt(i)<<8|b.charCodeAt(i+1));const o=JSON.parse(s),r={w:/^[psf]$/.test(o.w)?o.w:'p'};for(const [f,n] of [['hi',40],['by',30],['lt',40],['tx',900]])if(typeof o[f]==='string')r[f]=o[f].slice(0,n);return r}catch{return {w:'p'}}};
+// 고친 글만 주소 뒤에 담는다. 고치지 않았으면 #p, #s, #f 한 글자. 고쳤으면 c + 받는 분 + 담긴 칸(16진수) + 글
+const FS=[['by',30],['hi',40],['lt',40],['tx',900]];
+const b64=s=>{let b='';for(let i=0;i<s.length;i++){const n=s.charCodeAt(i);b+=String.fromCharCode(n>>8,n&255)}return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const un64=h=>{const b=atob(h.replace(/-/g,'+').replace(/_/g,'/'));let s='';for(let i=0;i<b.length;i+=2)s+=String.fromCharCode(b.charCodeAt(i)<<8|b.charCodeAt(i+1));return s};
+window.pack=(w,e)=>{let n=0;const v=[];FS.forEach(([f],i)=>{if(typeof e[f]==='string'){n|=1<<i;v.push(e[f].replace(/\x1f/g,''))}});return n?'c'+w+n.toString(16)+b64(v.join('\x1f')):w};
+// e로 시작하는 주소는 예전에 보낸 카드. 계속 열려야 한다
+window.unpack=h=>{try{if(/^[psf]$/.test(h))return {w:h};let o;if(h[0]==='c'){const n=parseInt(h[2],16),v=un64(h.slice(3)).split('\x1f');o={w:h[1]};if(!n)throw 0;FS.forEach(([f],i)=>{if(n&1<<i)o[f]=v.shift()})}else if(h[0]==='e')o=JSON.parse(un64(h.slice(1)));else throw 0;const r={w:/^[psf]$/.test(o.w)?o.w:'p'};for(const [f,n] of FS)if(typeof o[f]==='string')r[f]=o[f].slice(0,n);return r}catch{return {w:'p'}}};
+// 카카오 디벨로퍼스의 JavaScript 키. 넣으면 '카드 보내기'가 주소 없이 카드만 보낸다
+window.KAKAO='';

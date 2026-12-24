@@ -57,7 +57,9 @@ for(const f of FD){$(f).oninput=()=>{const b=base(m,k,w),e={};for(const g of FD)
 $('reset').onclick=()=>{delete mem[id()];save();draw()};
 const copy=async()=>{try{await navigator.clipboard.writeText(url());say('주소를 복사했어요. 카톡 대화창에 붙여 넣으세요.')}catch{say(url())}};
 $('copy').onclick=copy;
-$('send').onclick=async()=>{if(!navigator.share)return copy();try{await navigator.share({url:url()})}catch(e){if(e.name!=='AbortError')copy()}};
+if(window.KAKAO){const s=document.createElement('script');s.src='https://t1.kakaocdn.net/kakao_js_sdk/2.8.3/kakao.min.js';s.crossOrigin='anonymous';s.onload=()=>{try{Kakao.init(KAKAO)}catch{}};document.head.append(s)}
+const talk=()=>{if(!window.Kakao?.isInitialized?.())return false;const d={...base(m,k,w),...ed()},link={mobileWebUrl:url(),webUrl:url()};try{Kakao.Share.sendDefault({objectType:'feed',content:{title:d.hi,description:d.by?'보내는 사람 '+d.by:'',imageUrl:new URL(path()+'og.jpg',location.href).href,imageWidth:1200,imageHeight:600,link},buttons:[{title:'카드 열기',link}]});return true}catch{return false}};
+$('send').onclick=async()=>{if(talk())return;if(!navigator.share)return copy();try{await navigator.share({url:url()})}catch(e){if(e.name!=='AbortError')copy()}};
 const say2=t=>{$('mm').hidden=!t;$('mm').textContent=t},mine=()=>{const n=$('nm').value.trim();if(!n){say2('이름을 먼저 넣어 주세요.');$('nm').focus();return}const u=new URL('./',location.href);u.searchParams.set('me',n);return u.href};
 const mcopy=async()=>{const u=mine();if(!u)return;try{await navigator.clipboard.writeText(u);say2($('nm').value.trim()+' 전용 링크를 복사했어요. 카톡 대화창에 붙여 넣으세요.')}catch{say2(u)}};
 $('mc').onclick=mcopy;$('ms').onclick=async()=>{const u=mine();if(!u)return;if(!navigator.share)return mcopy();try{await navigator.share({url:u})}catch(e){if(e.name!=='AbortError')mcopy()}};$('nm').oninput=()=>say2('');
