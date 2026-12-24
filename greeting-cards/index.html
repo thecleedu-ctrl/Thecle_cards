@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><title>더클 카드 만들기</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&family=Song+Myung&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang&family=Gothic+A1:wght@400;600;800&family=Song+Myung&display=swap">
 <style>
 :root{color-scheme:light;--k:#a81f2d}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:#eef1f6;color:#1c2536;font:17px/1.6 "Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
@@ -63,14 +63,20 @@ const mcopy=async()=>{const u=mine();if(!u)return;try{await navigator.clipboard.
 $('mc').onclick=mcopy;$('ms').onclick=async()=>{const u=mine();if(!u)return;if(!navigator.share)return mcopy();try{await navigator.share({url:u})}catch(e){if(e.name!=='AbortError')mcopy()}};$('nm').oninput=()=>say2('');
 let file;const load=s=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=s});
 $('pic').onclick=async()=>{say('그림을 만들고 있어요.');const d={...base(m,k,w),...ed()},c=CARDS[m],W=1080,all=d.lt+d.tx+d.by+'드림';
- const L='72px "Song Myung","Nanum Myeongjo",serif',B='42px "Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+ const L='76px "Song Myung","Nanum Myeongjo",serif',B='45px "Gowun Batang","Nanum Myeongjo","AppleMyungjo",serif',S='56px "Song Myung","Nanum Myeongjo",serif';
  try{await Promise.all([document.fonts.load(L,all),document.fonts.load(B,all)])}catch{}
  const im=await load(`img/${k==='owl'?'m':'sheep'}${m+1}.webp`),cv=document.createElement('canvas'),g=cv.getContext('2d');
- const wrap=(t,font)=>{g.font=font;const out=[];for(const p of t.split('\n')){let l='';for(const q of p.split(/(?<= )/)){if(g.measureText(l+q).width<=W-150){l+=q;continue}if(l)out.push(l);l='';for(const ch of q){if(g.measureText(l+ch).width>W-150){out.push(l);l=''}l+=ch}}out.push(l)}return out};
- const h=wrap(d.lt,L),t=wrap(d.tx+(d.by?'\n\n'+d.by+' 드림':''),B),ph=90+h.length*88+30+t.length*70+70,top=Math.max(760,1920-ph);cv.width=W;cv.height=top+ph;
+ const wrap=(t,font)=>{g.font=font;const out=[];for(const p of t.split('\n')){let l='';for(const q of p.split(/(?<= )/)){if(g.measureText(l+q).width<=W-220){l+=q;continue}if(l)out.push(l);l='';for(const ch of q){if(g.measureText(l+ch).width>W-220){out.push(l);l=''}l+=ch}}out.push(l)}return out};
+ const h=wrap(d.lt,L),t=wrap(d.tx,B),n=d.by?wrap(d.by+' 드림',S):[],ph=130+h.length*94+28+t.length*76+(n.length?36+n.length*76:0)+80,top=Math.max(700,1920-ph-84);cv.width=W;cv.height=top+ph+84;
+ const mix=p=>{const a=[1,3,5].map(i=>parseInt(c.c.slice(i,i+2),16)),z=[20,12,18];return `rgb(${a.map((v,i)=>Math.round(v*p+z[i]*(1-p)))})`};
  const s=1.12,y=(960-960*s)-CARDS[m][k].y/100*1920;g.fillStyle='#101626';g.fillRect(0,0,W,cv.height);g.drawImage(im,(W-W*s)/2,y,W*s,1920*s);
- g.fillStyle='#fff';g.beginPath();g.moveTo(0,cv.height);g.lineTo(0,top+64);g.arcTo(0,top,64,top,64);g.lineTo(W-64,top);g.arcTo(W,top,W,top+64,64);g.lineTo(W,cv.height);g.fill();
- g.textAlign='center';g.textBaseline='middle';let yy=top+90;g.font=L;g.fillStyle=c.c;for(const l of h){g.fillText(l.trim(),W/2,yy+20);yy+=88}yy+=30;g.font=B;g.fillStyle='#26303f';for(const l of t){g.fillText(l.trim(),W/2,yy+20);yy+=70}
+ const env=()=>{g.beginPath();g.moveTo(0,cv.height);g.lineTo(0,top+58);g.arcTo(0,top,58,top,58);g.lineTo(W-58,top);g.arcTo(W,top,W,top+58,58);g.lineTo(W,cv.height)},gr=g.createLinearGradient(0,top,0,cv.height);gr.addColorStop(0,mix(.84));gr.addColorStop(.6,mix(.68));
+ g.save();g.shadowColor='#0008';g.shadowBlur=70;g.fillStyle=gr;env();g.fill();g.restore();g.strokeStyle='#d9bb78';g.lineWidth=4;env();g.stroke();
+ const px=42,py=top+42,pw=W-84;g.save();g.shadowColor='#0008';g.shadowBlur=50;g.shadowOffsetY=16;g.fillStyle='#fffcf7';g.beginPath();g.roundRect(px,py,pw,ph,8);g.fill();g.restore();
+ const foil=(o,r,lw,cl)=>{const a=px+o,b=py+o,e=px+pw-o,f=py+ph-o,q=Math.PI/2;g.strokeStyle=cl;g.lineWidth=lw;g.beginPath();g.arc(a,b,r,q,0,true);g.arc(e,b,r,2*q,q,true);g.arc(e,f,r,3*q,2*q,true);g.arc(a,f,r,0,3*q,true);g.closePath();g.stroke()};
+ foil(29,46,4.6,'#b48a3c');foil(43,46,2.2,'#cfae6c');g.fillStyle='#b48a3c';for(const a of [px+40,px+pw-40])for(const b of [py+40,py+ph-40]){g.beginPath();g.arc(a,b,6,0,7);g.fill()}
+ g.textAlign='center';g.textBaseline='middle';let yy=py+112;const put=(ls,font,cl,lh)=>{g.font=font;g.fillStyle=cl;for(const l of ls){g.fillText(l.trim(),W/2,yy+lh/2);yy+=lh}};
+ put(h,L,c.c,94);yy+=28;put(t,B,'#2b2622',76);yy+=36;put(n,S,'#2b2622',76);
  const bl=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));file=new File([bl],'card.jpg',{type:'image/jpeg'});const u=URL.createObjectURL(bl);$('made').src=u;$('dl').href=u;$('ps').hidden=!navigator.canShare?.({files:[file]});say('');$('dlg').showModal()};
 $('ps').onclick=()=>navigator.share({files:[file]}).catch(()=>{});$('x').onclick=()=>$('dlg').close();
 draw()}</script></body></html>

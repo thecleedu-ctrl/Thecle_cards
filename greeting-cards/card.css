@@ -14,9 +14,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-he
 h1{font:400 clamp(34px,9.6cqw,52px)/1.15 "Song Myung","Nanum Myeongjo",serif;margin:0;text-wrap:balance}
 #tip{position:absolute;left:50%;bottom:max(4.5cqh,18px);translate:-50% 0;margin:0;background:#0d1424d0;border-radius:99px;padding:8px 22px;font-weight:600;white-space:nowrap;pointer-events:none;transition:opacity .4s}
 #flash{position:absolute;left:50%;top:70%;width:220cqw;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(#fffdf2,#ffe7a0 30%,#ffd25a80 48%,transparent 68%);opacity:0;pointer-events:none;scale:.1}
-#letter{position:absolute;left:0;right:0;bottom:0;max-height:66cqh;overflow-y:auto;background:#fff;color:#26303f;border-radius:26px 26px 0 0;padding:26px 24px 20px;text-align:center;outline:0;transform:translateY(105%);visibility:hidden;transition:transform 1s .5s cubic-bezier(.2,.8,.2,1),visibility 0s 1.5s}
-#letter h2{font:400 clamp(27px,7.6cqw,36px)/1.25 "Song Myung","Nanum Myeongjo",serif;margin:0 0 10px;color:var(--c)}
-#letter p{margin:0;white-space:pre-line}#again{margin-top:12px;background:var(--c);color:#fff;border-radius:99px;padding:4px 24px;font-weight:600}
+/* 속지: 그달 색의 봉투(#letter)에서 편지지(#paper)가 올라온다 */
+#letter{--e:color-mix(in srgb,var(--c) 68%,#140c12);position:absolute;left:0;right:0;bottom:0;max-height:72cqh;overflow-y:auto;scrollbar-width:none;background:linear-gradient(color-mix(in srgb,var(--c) 84%,#140c12),var(--e) 60%);color:#2b2622;border-radius:22px 22px 0 0;box-shadow:inset 0 1.5px #d9bb78,0 -14px 40px #0006;padding:14px 14px 10px;text-align:center;outline:0;transform:translateY(105%);visibility:hidden;transition:transform 1s .5s cubic-bezier(.2,.8,.2,1),visibility 0s 1.5s}
+#paper{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url%28%23n%29'/%3E%3C/svg%3E"),color-mix(in srgb,var(--c) 3%,#fffdf8);border-radius:3px;box-shadow:0 1px 0 #fff inset,0 2px 3px #0003,0 10px 26px #0005;padding:9px;transform:translateY(70px);transition:transform 1.3s .7s cubic-bezier(.2,.75,.2,1)}
+.open #paper{transform:none}
+#in{border:30px solid;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%23b48a3c'%3E%3Cpath d='M17 1H103A16 16 0 0 0 119 17V103A16 16 0 0 0 103 119H17A16 16 0 0 0 1 103V17A16 16 0 0 0 17 1Z' stroke-width='1.6'/%3E%3Cpath d='M22 6H98A16 16 0 0 0 114 22V98A16 16 0 0 0 98 114H22A16 16 0 0 0 6 98V22A16 16 0 0 0 22 6Z' stroke='%23cfae6c' stroke-width='.8'/%3E%3Cg fill='%23b48a3c' stroke='none'%3E%3Ccircle cx='5' cy='5' r='2'/%3E%3Ccircle cx='115' cy='5' r='2'/%3E%3Ccircle cx='5' cy='115' r='2'/%3E%3Ccircle cx='115' cy='115' r='2'/%3E%3C/g%3E%3C/svg%3E") 30;padding:0;font-family:"Gowun Batang","Nanum Myeongjo","AppleMyungjo",serif}#in>*{margin-inline:-14px}
+#letter h2{font:400 clamp(27px,7.8cqw,37px)/1.25 "Song Myung","Nanum Myeongjo",serif;margin-block:0 12px;color:var(--c);text-wrap:balance}
+#letter p{margin-block:0;white-space:pre-line}#letter #sg{font:400 21px/1.4 "Song Myung","Nanum Myeongjo",serif;margin-top:16px;color:#2b2622}
+#again{margin-top:8px;color:#fff;border-radius:99px;padding:0 22px;font-weight:600;font-size:16px}#again:hover{background:#fff2}
 .open #pic{transform:translateY(calc(var(--y)*-1%)) scale(1.12)}.open #hot{visibility:hidden}.open #head,.open #tip{opacity:0}
 .open #flash{animation:flash 1.5s ease-out}.open #letter{transform:none;visibility:visible;transition:transform 1.4s .3s cubic-bezier(.3,.7,.15,1)}
 .open #pic{transition:transform 1.4s .3s cubic-bezier(.3,.7,.15,1)}
@@ -26,4 +31,5 @@ h1{font:400 clamp(34px,9.6cqw,52px)/1.15 "Song Myung","Nanum Myeongjo",serif;mar
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 #by{margin:10px 0 0;font-weight:600;font-size:17px}
 #snd{position:absolute;right:12px;top:12px;z-index:2;background:#0d1424d0;border-radius:99px;padding:0 16px;font-size:15px;font-weight:600}
-#letter h2,#hi,#tx{overflow-wrap:anywhere}
+#letter h2,#hi,#tx,#sg{overflow-wrap:anywhere}
+@media(max-height:740px){#letter{padding:10px 10px 4px}#paper{padding:7px}#letter h2{margin-block:-8px 6px;font-size:27px}#letter #tx{line-height:1.5;font-size:16px}#letter #sg{margin-block:8px -8px;font-size:19px}#again{margin-top:2px}}

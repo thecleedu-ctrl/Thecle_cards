@@ -3,7 +3,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 b.style.setProperty('--c',c.c);b.style.setProperty('--y',x.y);
 Object.assign($('hot').style,{left:x.h[0]+'%',top:x.h[1]+'%',width:x.h[2]+'%',height:x.h[2]*.5625+'%'});$('flash').style.top=x.h[1]+'%';
 $('im').alt=x.a;$('tip').textContent=c.o+' 눌러 보세요';$('hot').setAttribute('aria-label',c.o+' 눌러 카드 열기');
-const text=()=>{const r=unpack(location.hash.slice(1)),d={...base(m,k,r.w),...r};$('hi').textContent=d.hi;$('by').textContent=d.by&&'보내는 사람 '+d.by;$('lt').textContent=d.lt;$('tx').textContent=d.tx+(d.by?'\n\n'+d.by+' 드림':'')};
+const text=()=>{const r=unpack(location.hash.slice(1)),d={...base(m,k,r.w),...r};$('hi').textContent=d.hi;$('by').textContent=d.by&&'보내는 사람 '+d.by;$('lt').textContent=d.lt;$('tx').textContent=d.tx;$('sg').textContent=d.by&&d.by+' 드림'};
 text();addEventListener('hashchange',text);
 const au=m===11?new Audio('../carol.mp3'):null;let on=true;if(au){au.loop=true;au.volume=.6}
 const snd=()=>$('snd').textContent=au&&!au.paused?'음악 끄기':'음악 켜기',play=()=>au.play().catch(()=>{}).then(snd);
