@@ -1,12 +1,14 @@
 {const $=i=>document.getElementById(i),b=document.body,m=+b.dataset.m,k=b.dataset.k,c=CARDS[m],x=c[k];
+// 다른 언어 카드는 페이지에서 window.L10N으로 글과 안내말을 정한다
+const U=window.L10N||{tip:c.o+' 눌러 보세요',open:c.o+' 눌러 카드 열기',alt:x.a,from:n=>'보내는 사람 '+n,sign:n=>n+' 드림',on:'음악 켜기',off:'음악 끄기'};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 b.style.setProperty('--c',c.c);b.style.setProperty('--y',x.y);
 Object.assign($('hot').style,{left:x.h[0]+'%',top:x.h[1]+'%',width:x.h[2]+'%',height:x.h[2]*.5625+'%'});$('flash').style.top=x.h[1]+'%';
-$('im').alt=x.a;$('tip').textContent=c.o+' 눌러 보세요';$('hot').setAttribute('aria-label',c.o+' 눌러 카드 열기');
-const text=()=>{const r=unpack(location.hash.slice(1)),d={...base(m,k,r.w),...r};$('hi').textContent=d.hi;$('by').textContent=d.by&&'보내는 사람 '+d.by;$('lt').textContent=d.lt;$('tx').textContent=d.tx;$('sg').textContent=d.by&&d.by+' 드림'};
+$('im').alt=U.alt;$('tip').textContent=U.tip;$('hot').setAttribute('aria-label',U.open);
+const text=()=>{const r=unpack(location.hash.slice(1)),d=U.card||{...base(m,k,r.w),...r};$('hi').textContent=d.hi;$('by').textContent=d.by&&U.from(d.by);$('lt').textContent=d.lt;$('tx').textContent=d.tx;$('sg').textContent=d.by&&U.sign(d.by)};
 text();addEventListener('hashchange',text);
 const au=m===11?new Audio('../carol.mp3'):null;let on=true;if(au){au.loop=true;au.volume=.6}
-const snd=()=>$('snd').textContent=au&&!au.paused?'음악 끄기':'음악 켜기',play=()=>au.play().catch(()=>{}).then(snd);
+const snd=()=>$('snd').textContent=au&&!au.paused?U.off:U.on,play=()=>au.play().catch(()=>{}).then(snd);
 $('snd').onclick=()=>{on=au.paused;on?play():(au.pause(),snd())};
 document.addEventListener('visibilitychange',()=>{if(!au||$('snd').hidden)return;document.hidden?au.pause():on&&play()});
 window.show=o=>{b.classList.add('rdy');b.classList.toggle('open',o);$('letter').scrollTop=0};
